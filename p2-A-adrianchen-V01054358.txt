@@ -1,0 +1,58 @@
+1. How many threads are you going to use? Specify the work that you intend each thread to perform.
+I plan to have one main dispatcher thread and one thread per train in the input file.
+The main dispatcher thread controls when train threads start loading and signals trains to cross.
+A train thread would be created by the main dispatch tread and is used to keep track of how much time a train needs to wait until it is loaded and how much time it takes to cross the track.
+
+2. Do the threads work independently? Or, is there an overall "controller" thread?
+The train threads will be controlled by the main dispatcher thread. The main thread will signal to the appropreate train thread when it is time to cross.
+
+3. How many mutexes are you going to use? Specify the operation that each mutex will guard.
+I will use two mutexes, one for adding trains to station queues (one for each priority and direction) and one to ensure there is only one train on the track at a time.
+
+4. Will the main thread be idle? If not, what will it be doing?
+The main thread will not be idle. The main thread will be the dispatcher thread that creates all the train threads and inserts 
+
+5. How are you going to represent stations (which are collections of loaded trains ready to depart)? That is, what type of data structure will you use?
+I am going to represent each station using two queues implemented using linked lists, for a total or four queues. Each station has a high and low priority queue for each type of train.
+
+6. How are you going to ensure that data structures in your program will not be modified concurrently?
+I will use mutexes to ensure that the queue will not be modified concurrently.
+Before a train is added or removed from a queue, the thread will have to lock the mutex for modifying the queues before and unlock only after it has finished modifying it.
+
+7. How many convars are you going to use? For each convar:
+I will be using four convars.
+
+The first convar is used by the main dispatcher thread to signal to all the train threads to start loading once all the input has been read in.
+It is not direcactly associated with any mutex as all the trains should start loading at the same time.
+One pthread_cond_wait() has been unlocked, the all thr train threads should sleep for an amount of seconds equal to the load time.
+
+The second convar is for when a train finishes loading and is ready to be added to the station queue.
+This will be associated with mutex for adding trains to the station queues.
+Once pthread_cond_wait() has been unblocked, the train should be added to the queue.
+
+The third convar is to signal that the track is empty and a train can cross.
+The convar will be associated with the track mutex to ensure that only one train is on the track.
+Once pthread_cond_wait() has been unblocked, each train will check it's id against a global variable to see if it is the train that should go. If so, removes itself from the queue and then sleeps until it has "crossed" the track.
+
+The fourth convar is to signal when the track has been freed after a train has crossed.
+This convar is associated with the mutex that ensures only one train is on the track at a time.
+Once pthread_cond_wait() has been unblocked, the main thread should should signal for the next train to enter the thread.
+
+
+8. Briefly sketch the overall algorithm you will use.
+
+Read in data from the input file and create train threads.
+Once all the data is read in, signal all the trains to start loading.
+If a train finishes loading, get the station mutex, put into queue, then release station mutex.
+While the number of remaining trains is greater than 0
+    Wait until at least one train finishes loading and is ready in a station queue
+    Choose the next train based on the rules and set the global train ID variable with that train's ID
+    Get track mutex and then broadcast to all trains that a train can cross
+    Trains takes the track mutex if their id matches the global id
+    Train then takes the station mutex, removes itself from the queue, then releases the station mutex
+    Train then sleeps for time equal to its crossing time
+    After train crosses, signal to main dispatcher thread it has crossed
+    Dispatcher thread is waits until train has crossed then releases track mutex
+Terminate dispatcher thread
+
+
