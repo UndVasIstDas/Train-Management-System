@@ -10,7 +10,7 @@ The train threads will be controlled by the main dispatcher thread. The main thr
 I will use two mutexes, one for adding trains to station queues (one for each priority and direction) and one to ensure there is only one train on the track at a time.
 
 4. Will the main thread be idle? If not, what will it be doing?
-The main thread will not be idle. The main thread will be the dispatcher thread that creates all the train threads and inserts 
+The main thread will not be idle. The main thread will be the dispatcher thread that creates all the train threads and inserts
 
 5. How are you going to represent stations (which are collections of loaded trains ready to depart)? That is, what type of data structure will you use?
 I am going to represent each station using two queues implemented using linked lists, for a total or four queues. Each station has a high and low priority queue for each type of train.
@@ -70,3 +70,5 @@ Sleep for crossing time
 Signal to dispatcher thread that the track is free
 Release track mutex
 Terminate the train thread
+
+Feedback: Good, please make sure it can handle different train priorities, different loading times and directions, and avoid deadlocks. +2.5
