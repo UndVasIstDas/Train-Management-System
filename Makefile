@@ -4,7 +4,7 @@ CFLAGS=-Wall -g # compiler flags
 
 # default rule
 mst: mst.c
-	$(CC) $(CFLAGS) mst.c -o mst 
+	$(CC) $(CFLAGS) mst.c -o mst -lpthread
 
 clean:
 	rm -f *.o
