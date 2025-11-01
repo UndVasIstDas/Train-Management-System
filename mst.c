@@ -280,7 +280,7 @@ void* train_thread(void* train_info_void) {
 } // train_thread
 
 int main (int argc, char *argv[]) {
-    if (argc < 2) {
+    if (argc != 2) {
         printf("Useage: ./mst <inputfile>\n");
         exit(1);
     } // if
