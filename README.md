@@ -15,8 +15,8 @@
     - `mst` correctly enforces the direction rules.
 - `mst` correctly enforces the anti-starvation rule.
 
-Limitation: It is possible to two trains of the same loading time to not follow the direction rule if they are the only two trains in the input file.
-An example input and the two possible outputs are shown below.
+Limitation: It is possible to two trains of the same loading time to not follow the simulation rules if they are the first two trains in the input file.
+This is because one train can finish loading, put into the queue **and** be selected before the second train is put into the queue. An example input and the two possible outputs are shown below.
 ```bash
 W 5 5
 E 5 5
@@ -39,8 +39,6 @@ but the program can also output
 00:00:01.0 Train  0 is ON the main track going West
 00:00:01.5 Train  0 is OFF the main track after going West
 ```
-This issue can happen because Train 1 can finish loading before Train 0 finishes loading and thus be selected since the dispacther thread only sees Train 1, not breaking the logic.
-However, if both trains were to be in the queue, the logic will work correctly and westbound train will go before the eastbound train.
 
 ### Output
 - `mst` correctly outputs the simulation to a file named `output.txt`.
