@@ -367,6 +367,13 @@ int main (int argc, char *argv[]) {
         free(train_info);
     } // while
 
+    pthread_mutex_destroy(&queue_mutex);
+    pthread_mutex_destroy(&track_mutex);
+    pthread_cond_destroy(&load_trains_cond);
+    pthread_cond_destroy(&add_train_cond);  
+    pthread_cond_destroy(&train_cond);
+    pthread_cond_destroy(&track_empty_cond);
+
     fclose(output_file);
     return 0;
 } // main
