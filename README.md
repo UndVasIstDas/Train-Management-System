@@ -2,17 +2,17 @@
 
 ## Features Implemented
 ### Reading Input Files
-- `mst` only accepts one command line parameter.
-- `mst` correctly parses the input file and creates the train threads.
+- `mts` only accepts one command line parameter.
+- `mts` correctly parses the input file and creates the train threads.
 
 ### Simulation
-- `mst` outputs the correct time stamps.
-- `mst` has no deadlocks and can complete in 1 minute.
-- `mst` correctly enforces the one train on track rule.
-- `mst` correctly enforces the only loaded trains rule.
-- `mst` correctly enforces the priority rules.
-    - `mst` correctly enforces the loading time and file order rules.
-    - `mst` correctly enforces the direction rules.
+- `mts` outputs the correct time stamps.
+- `mts` has no deadlocks and can complete in 1 minute.
+- `mts` correctly enforces the one train on track rule.
+- `mts` correctly enforces the only loaded trains rule.
+- `mts` correctly enforces the priority rules.
+    - `mts` correctly enforces the loading time and file order rules.
+    - `mts` correctly enforces the direction rules.
 - `mst` correctly enforces the anti-starvation rule.
 
 Limitation: It is possible to two trains of the same loading time to not follow the simulation rules if they are the first two trains in the input file and have the same loading time.
@@ -42,12 +42,12 @@ but the program can also output
 ```
 
 ### Output
-- `mst` correctly outputs the simulation to a file named `output.txt`.
-- `mst` correctly overwrites `output.txt` if it already exitis.
-- `mst` correctly uses the format string and prefixes the simulation time.
-- `mst` correctly outputs the arrival of each train at it's departure point after loading.
-- `mst` correctly outputs the crossing of each train.
-- `mst` correctly outputs the arrival of each train at its destination.
+- `mts` correctly outputs the simulation to a file named `output.txt`.
+- `mts` correctly overwrites `output.txt` if it already exitis.
+- `mts` correctly uses the format string and prefixes the simulation time.
+- `mts` correctly outputs the arrival of each train at it's departure point after loading.
+- `mts` correctly outputs the crossing of each train.
+- `mts` correctly outputs the arrival of each train at its destination.
 
 ## Sample Input
 The sample input is stored in `input.txt` in my root file and has the expected output of
